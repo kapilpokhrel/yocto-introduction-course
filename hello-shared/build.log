@@ -1,0 +1,15 @@
+CROSS_COMPILE=aarch64-linux-gnu-
+aarch64-linux-gnu-gcc (GCC) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+rm -f hello libmessage.so
+echo "using: aarch64-linux-gnu-gcc"
+using: aarch64-linux-gnu-gcc
+aarch64-linux-gnu-gcc -shared -fPIC -o libmessage.so message.c
+aarch64-linux-gnu-gcc main.c -L. -lmessage -o hello
+LD_LIBRARY_PATH=. ./hello
+/bin/sh: line 1: ./hello: cannot execute binary file: Exec format error
+make: *** [Makefile:9: run] Error 126
+Build exit status: 2

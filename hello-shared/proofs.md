@@ -1,0 +1,194 @@
+## Build for aarch64
+
+```
+❯ file hello
+hello: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=6040e5218bd6190310f525b1302fd328d8c11b78, for GNU/Linux 3.7.0, not stripped
+❯ file libmessage.so
+libmessage.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=86a84ee48c8eef62b972ec7ea67368fcc8b59a67, not stripped
+```
+
+## readelf
+
+
+```
+❯ aarch64-linux-gnu-readelf -sld hello
+
+Elf file type is DYN (Position-Independent Executable file)
+Entry point 0x680
+There are 10 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040
+                 0x0000000000000230 0x0000000000000230  R      0x8
+  INTERP         0x0000000000000294 0x0000000000000294 0x0000000000000294
+                 0x000000000000001b 0x000000000000001b  R      0x1
+      [Requesting program interpreter: /lib/ld-linux-aarch64.so.1]
+  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x00000000000008e4 0x00000000000008e4  R E    0x10000
+  LOAD           0x000000000000fdb8 0x000000000001fdb8 0x000000000001fdb8
+                 0x0000000000000280 0x0000000000000288  RW     0x10000
+  DYNAMIC        0x000000000000fdc8 0x000000000001fdc8 0x000000000001fdc8
+                 0x00000000000001f0 0x00000000000001f0  RW     0x8
+  NOTE           0x0000000000000270 0x0000000000000270 0x0000000000000270
+                 0x0000000000000024 0x0000000000000024  R      0x4
+  NOTE           0x00000000000008c4 0x00000000000008c4 0x00000000000008c4
+                 0x0000000000000020 0x0000000000000020  R      0x4
+  GNU_EH_FRAME   0x00000000000007d8 0x00000000000007d8 0x00000000000007d8
+                 0x000000000000003c 0x000000000000003c  R      0x4
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+  GNU_RELRO      0x000000000000fdb8 0x000000000001fdb8 0x000000000001fdb8
+                 0x0000000000000248 0x0000000000000248  R      0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .note.gnu.build-id .interp .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt .init .plt .text .fini .rodata .eh_frame_hdr .eh_frame .note.ABI-tag 
+   03     .init_array .fini_array .dynamic .got .got.plt .data .bss 
+   04     .dynamic 
+   05     .note.gnu.build-id 
+   06     .note.ABI-tag 
+   07     .eh_frame_hdr 
+   08     
+   09     .init_array .fini_array .dynamic .got 
+
+Dynamic section at offset 0xfdc8 contains 27 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libmessage.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000c (INIT)               0x5e8
+ 0x000000000000000d (FINI)               0x7bc
+ 0x0000000000000019 (INIT_ARRAY)         0x1fdb8
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x1fdc0
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x2b0
+ 0x0000000000000005 (STRTAB)             0x3c0
+ 0x0000000000000006 (SYMTAB)             0x2d0
+ 0x000000000000000a (STRSZ)              169 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x1ffe8
+ 0x0000000000000002 (PLTRELSZ)           120 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x570
+ 0x0000000000000007 (RELA)               0x4b0
+ 0x0000000000000008 (RELASZ)             192 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffb (FLAGS_1)            Flags: PIE
+ 0x000000006ffffffe (VERNEED)            0x480
+ 0x000000006fffffff (VERNEEDNUM)         1
+ 0x000000006ffffff0 (VERSYM)             0x46a
+ 0x000000006ffffff9 (RELACOUNT)          4
+ 0x0000000000000000 (NULL)               0x0
+
+Symbol table '.dynsym' contains 10 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 00000000000005e8     0 SECTION LOCAL  DEFAULT   10 .init
+     2: 0000000000020028     0 SECTION LOCAL  DEFAULT   23 .data
+     3: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _[...]@GLIBC_2.34 (2)
+     4: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterT[...]
+     5: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND _[...]@GLIBC_2.17 (3)
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+     7: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+     8: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND abort@GLIBC_2.17 (3)
+     9: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMC[...]
+
+Symbol table '.symtab' contains 91 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000270     0 SECTION LOCAL  DEFAULT    1 .note.gnu.build-id
+     2: 0000000000000294     0 SECTION LOCAL  DEFAULT    2 .interp
+     3: 00000000000002b0     0 SECTION LOCAL  DEFAULT    3 .gnu.hash
+     4: 00000000000002d0     0 SECTION LOCAL  DEFAULT    4 .dynsym
+     5: 00000000000003c0     0 SECTION LOCAL  DEFAULT    5 .dynstr
+     6: 000000000000046a     0 SECTION LOCAL  DEFAULT    6 .gnu.version
+     7: 0000000000000480     0 SECTION LOCAL  DEFAULT    7 .gnu.version_r
+     8: 00000000000004b0     0 SECTION LOCAL  DEFAULT    8 .rela.dyn
+     9: 0000000000000570     0 SECTION LOCAL  DEFAULT    9 .rela.plt
+    10: 00000000000005e8     0 SECTION LOCAL  DEFAULT   10 .init
+    11: 0000000000000610     0 SECTION LOCAL  DEFAULT   11 .plt
+    12: 0000000000000680     0 SECTION LOCAL  DEFAULT   12 .text
+    13: 00000000000007bc     0 SECTION LOCAL  DEFAULT   13 .fini
+    14: 00000000000007d4     0 SECTION LOCAL  DEFAULT   14 .rodata
+    15: 00000000000007d8     0 SECTION LOCAL  DEFAULT   15 .eh_frame_hdr
+    16: 0000000000000818     0 SECTION LOCAL  DEFAULT   16 .eh_frame
+    17: 00000000000008c4     0 SECTION LOCAL  DEFAULT   17 .note.ABI-tag
+    18: 000000000001fdb8     0 SECTION LOCAL  DEFAULT   18 .init_array
+    19: 000000000001fdc0     0 SECTION LOCAL  DEFAULT   19 .fini_array
+    20: 000000000001fdc8     0 SECTION LOCAL  DEFAULT   20 .dynamic
+    21: 000000000001ffb8     0 SECTION LOCAL  DEFAULT   21 .got
+    22: 000000000001ffe8     0 SECTION LOCAL  DEFAULT   22 .got.plt
+    23: 0000000000020028     0 SECTION LOCAL  DEFAULT   23 .data
+    24: 0000000000020038     0 SECTION LOCAL  DEFAULT   24 .bss
+    25: 0000000000000000     0 SECTION LOCAL  DEFAULT   25 .comment
+    26: 0000000000000000     0 SECTION LOCAL  DEFAULT   26 .ARM.attributes
+    27: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.os
+    28: 0000000000000680     0 NOTYPE  LOCAL  DEFAULT   12 $x
+    29: 000000000000082c     0 NOTYPE  LOCAL  DEFAULT   16 $d
+    30: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS abi-note.c
+    31: 00000000000008c4     0 NOTYPE  LOCAL  DEFAULT   17 $d
+    32: 00000000000008c4    32 OBJECT  LOCAL  DEFAULT   17 __abi_tag
+    33: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS init.c
+    34: 00000000000007d4     0 NOTYPE  LOCAL  DEFAULT   14 $d
+    35: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crti.o
+    36: 00000000000006b4     0 NOTYPE  LOCAL  DEFAULT   12 $x
+    37: 00000000000006b4    20 FUNC    LOCAL  DEFAULT   12 call_weak_fn
+    38: 00000000000005e8     0 NOTYPE  LOCAL  DEFAULT   10 $x
+    39: 00000000000007bc     0 NOTYPE  LOCAL  DEFAULT   13 $x
+    40: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtn.o
+    41: 00000000000005f8     0 NOTYPE  LOCAL  DEFAULT   10 $x
+    42: 00000000000007c8     0 NOTYPE  LOCAL  DEFAULT   13 $x
+    43: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+    44: 00000000000006e0     0 NOTYPE  LOCAL  DEFAULT   12 $x
+    45: 00000000000006e0     0 FUNC    LOCAL  DEFAULT   12 deregister_tm_clones
+    46: 0000000000000710     0 FUNC    LOCAL  DEFAULT   12 register_tm_clones
+    47: 0000000000020030     0 NOTYPE  LOCAL  DEFAULT   23 $d
+    48: 000000000000074c     0 FUNC    LOCAL  DEFAULT   12 __do_global_dtors_aux
+    49: 0000000000020038     1 OBJECT  LOCAL  DEFAULT   24 completed.0
+    50: 000000000001fdc0     0 NOTYPE  LOCAL  DEFAULT   19 $d
+    51: 000000000001fdc0     0 OBJECT  LOCAL  DEFAULT   19 __do_global_dtor[...]
+    52: 00000000000007a0     0 FUNC    LOCAL  DEFAULT   12 frame_dummy
+    53: 000000000001fdb8     0 NOTYPE  LOCAL  DEFAULT   18 $d
+    54: 000000000001fdb8     0 OBJECT  LOCAL  DEFAULT   18 __frame_dummy_in[...]
+    55: 0000000000000840     0 NOTYPE  LOCAL  DEFAULT   16 $d
+    56: 0000000000020038     0 NOTYPE  LOCAL  DEFAULT   24 $d
+    57: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS main.c
+    58: 00000000000007a4     0 NOTYPE  LOCAL  DEFAULT   12 $x
+    59: 00000000000008a0     0 NOTYPE  LOCAL  DEFAULT   16 $d
+    60: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+    61: 00000000000008c0     0 NOTYPE  LOCAL  DEFAULT   16 $d
+    62: 00000000000008c0     0 OBJECT  LOCAL  DEFAULT   16 __FRAME_END__
+    63: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS 
+    64: 000000000001fdc8     0 OBJECT  LOCAL  DEFAULT  ABS _DYNAMIC
+    65: 00000000000007d8     0 NOTYPE  LOCAL  DEFAULT   15 __GNU_EH_FRAME_HDR
+    66: 000000000001ffb8     0 OBJECT  LOCAL  DEFAULT  ABS _GLOBAL_OFFSET_TABLE_
+    67: 0000000000000610     0 NOTYPE  LOCAL  DEFAULT   11 $x
+    68: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __libc_start_mai[...]
+    69: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterT[...]
+    70: 0000000000020028     0 NOTYPE  WEAK   DEFAULT   23 data_start
+    71: 0000000000020038     0 NOTYPE  GLOBAL DEFAULT   24 __bss_start__
+    72: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND __cxa_finalize@G[...]
+    73: 0000000000020040     0 NOTYPE  GLOBAL DEFAULT   24 _bss_end__
+    74: 0000000000020038     0 NOTYPE  GLOBAL DEFAULT   23 _edata
+    75: 00000000000007bc     0 FUNC    GLOBAL HIDDEN    13 _fini
+    76: 0000000000020040     0 NOTYPE  GLOBAL DEFAULT   24 __bss_end__
+    77: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+    78: 0000000000020028     0 NOTYPE  GLOBAL DEFAULT   23 __data_start
+    79: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+    80: 0000000000020030     0 OBJECT  GLOBAL HIDDEN    23 __dso_handle
+    81: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND abort@GLIBC_2.17
+    82: 00000000000007d4     4 OBJECT  GLOBAL DEFAULT   14 _IO_stdin_used
+    83: 0000000000020040     0 NOTYPE  GLOBAL DEFAULT   24 _end
+    84: 0000000000000680    52 FUNC    GLOBAL DEFAULT   12 _start
+    85: 0000000000020040     0 NOTYPE  GLOBAL DEFAULT   24 __end__
+    86: 0000000000020038     0 NOTYPE  GLOBAL DEFAULT   24 __bss_start
+    87: 00000000000007a4    24 FUNC    GLOBAL DEFAULT   12 main
+    88: 0000000000020038     0 OBJECT  GLOBAL HIDDEN    23 __TMC_END__
+    89: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMC[...]
+    90: 00000000000005e8     0 FUNC    GLOBAL HIDDEN    10 _init
+```
