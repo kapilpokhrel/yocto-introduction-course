@@ -1,0 +1,11 @@
+❯ tree /mnt/rbpi-boot
+/mnt/rbpi-boot
+├── bcm2711-rpi-4-b.dtb
+├── config.txt
+├── fixup4.dat
+├── overlays
+│   └── disable-bt.dtbo
+├── start4.elf
+└── u-boot.bin
+
+2 directories, 6 files
