@@ -1,0 +1,1 @@
+console=ttyAMA1,115200 earlycon=pl011,mmio32,0xfe201000 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait rw init=/init

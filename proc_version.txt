@@ -1,0 +1,2 @@
+Linux version 6.18.70-v8-kapil+ (kapil@a[    2.035292] mmc1: new high speed SDIO card at address 0001
+rch) (aarch64-linux-gnu-gcc (GCC) 16.2.0, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT Sun Dec 27 18:20:37 +0545 2026

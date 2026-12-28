@@ -1,0 +1,1 @@
+Linux (none) 6.18.70-v8-kapil+ #1 SMP PREEMPT Sun Dec 27 18:20:37 +0545 2026 aarch64 GNU/Linux
